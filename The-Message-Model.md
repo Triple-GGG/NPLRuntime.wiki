@@ -1,0 +1,1 @@
+The `NPLRuntimeState` holds an `NPLMessageQueue`, which is implemented by `boost::circular_buffer`.
