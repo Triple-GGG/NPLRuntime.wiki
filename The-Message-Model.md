@@ -20,3 +20,11 @@ int NPL::CNPLRuntimeState::Run()
 In this loop, we process each message in the `NPLMessageQueue` one time. If the `NPLMessageQueue` is empty, we wait for incoming messages.
 
 ## Processing Messages
+
+Currently, the `ProcessMsg` method handles 5 types of message:
+
+1. Activating files
+2. Loading files (without activation)
+3. Reset
+4. Exit
+5. Tick
