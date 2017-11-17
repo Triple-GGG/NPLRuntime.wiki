@@ -37,7 +37,8 @@ The `CNPLRuntimeState` holds a map `m_neuron_files` which maps file names to `CN
 pFileState = CNPLRuntimeState::GetNeuronFileState(msg->m_filename); not create if not exist
 if !pFileState 
     CNPLRuntimeState::LoadFile_any(msg->m_filename);
-        -> CNPLScriptingState::LoadFile(msg->m_filename);
+        CNPLScriptingState::LoadFile(msg->m_filename);
+            CNPLScriptingState::GetNPLCodeFromFile(pFile, pBuffer);
     pFileState = CNPLRuntimeState::GetNeuronFileState(msg->m_filename); create if not exist
 if pFileState
     if (pFileState->IsProcessing() || pFileState->IsPreemptive()) 
@@ -45,5 +46,6 @@ if pFileState
             m_active_neuron_files.push_back(pFileState);
     else
         CNPLRuntimeState::ActivateFile_any(msg->m_filename, msg->m_code);
+            CNPLRuntimeState::ActivateFile(msg->m_filename)
         pFileState->Tick(m_nFrameMoveCount);
 ```
