@@ -1,6 +1,6 @@
-The `NPLRuntimeState` holds an `NPLMessageQueue`, which is implemented by `boost::circular_buffer`.
+The `CNPLRuntimeState` holds an `CNPLMessageQueue`, which is implemented by `boost::circular_buffer`.
 
-We call the `NPLRuntimeState::Run()` method to enter a loop:
+We call the `CNPLRuntimeState::Run()` method to enter a loop:
 
 ```c++
 int NPL::CNPLRuntimeState::Run()
@@ -28,3 +28,22 @@ Currently, the `ProcessMsg` method handles 5 types of message:
 3. Reset
 4. Exit
 5. Tick
+
+### Activating Files
+
+The `CNPLRuntimeState` holds a map `m_neuron_files` which maps file names to `CNeuronFileState`s. Each neuron file that is activated will have a `CNeuronFileState` structure kept.
+
+```
+pFileState = CNPLRuntimeState::GetNeuronFileState(msg->m_filename); not create if not exist
+if !pFileState 
+    CNPLRuntimeState::LoadFile_any(msg->m_filename);
+        -> CNPLScriptingState::LoadFile(msg->m_filename);
+    pFileState = CNPLRuntimeState::GetNeuronFileState(msg->m_filename); create if not exist
+if pFileState
+    if (pFileState->IsProcessing() || pFileState->IsPreemptive()) 
+        if pFileState->IsEmpty()
+            m_active_neuron_files.push_back(pFileState);
+    else
+        CNPLRuntimeState::ActivateFile_any(msg->m_filename, msg->m_code);
+        pFileState->Tick(m_nFrameMoveCount);
+```
